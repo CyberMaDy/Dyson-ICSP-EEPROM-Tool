@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1030" viewBox="0 0 1400 1030">
+<defs><style>
+text{font-family:DejaVu Sans,Arial,sans-serif;fill:#16263b}
+.t{font-size:35px;font-weight:700}.sub{font-size:20px;fill:#52647a}.head{font-size:25px;font-weight:700}.pin{font-size:21px;font-weight:700}.small{font-size:17px}.tiny{font-size:15px}.note{font-size:20px;font-weight:700}
+.block{fill:#fff;stroke:#9aadc2;stroke-width:2}.wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.g{stroke:#334155}.v{stroke:#c22d36}.ref{stroke:#b87314}.clk{stroke:#16774f}.dat{stroke:#135eb0}
+</style></defs>
+<rect width="1400" height="1030" fill="#f3f6fa"/>
+<text x="52" y="58" class="t">Arduino Uno → Dyson SV10 · ICSP</text>
+<text x="52" y="91" class="sub">PIC16LF1847 • PCB 180207 • actual prototype wiring with Mini360 VDD clamp</text>
+<!-- PSU -->
+<rect x="55" y="125" width="330" height="140" rx="14" class="block"/>
+<text x="220" y="166" class="head" text-anchor="middle">Bench PSU</text>
+<text x="220" y="203" class="pin" text-anchor="middle" fill="#c22d36">8.6 V</text>
+<text x="120" y="245" class="pin" text-anchor="middle">+</text>
+<text x="320" y="245" class="pin" text-anchor="middle">−</text>
+<!-- Mini -->
+<rect x="55" y="350" width="330" height="170" rx="14" class="block"/>
+<text x="120" y="378" class="small" text-anchor="middle">IN+</text>
+<text x="320" y="378" class="small" text-anchor="middle">IN−</text>
+<text x="220" y="416" class="head" text-anchor="middle">Mini360</text>
+<text x="220" y="450" class="pin" text-anchor="middle">OUT = 2.7–2.8 V</text>
+<text x="120" y="502" class="small" text-anchor="middle">OUT+</text>
+<text x="320" y="502" class="small" text-anchor="middle">OUT−</text>
+<!-- BMS -->
+<rect x="1075" y="330" width="275" height="530" rx="14" class="block"/>
+<text x="1100" y="360" class="head">Dyson BMS</text>
+<text x="1100" y="389" class="small">180207 / PIC16LF1847</text>
+<text x="1100" y="432" class="pin">N7 · VPP</text>
+<text x="1100" y="457" class="small">MCLR (8.6 V)</text>
+<text x="1100" y="570" class="pin">N8 · VDD</text>
+<text x="1100" y="594" class="small">≈ 3.3 V, measure!</text>
+<text x="1100" y="700" class="pin">N3 · PGC</text>
+<text x="1100" y="724" class="small">RB6</text>
+<text x="1100" y="750" class="pin">N4 · PGD</text>
+<text x="1100" y="774" class="small">RB7</text>
+<text x="1100" y="827" class="pin">N9 · GND</text>
+<!-- Uno -->
+<rect x="55" y="660" width="330" height="200" rx="14" class="block"/>
+<text x="80" y="690" class="head">Arduino Uno</text>
+<text x="350" y="710" class="pin" text-anchor="end">D2</text>
+<text x="350" y="760" class="pin" text-anchor="end">D3</text>
+<text x="350" y="828" class="pin" text-anchor="end">GND</text>
+<text x="80" y="743" class="small">USB 5 V</text>
+<text x="80" y="775" class="small">Open drain</text>
+<text x="80" y="806" class="tiny">LOW / high-Z</text>
+<!-- PSU supply & VPP switch -->
+<path d="M120 265 V350" class="wire v"/>
+<path d="M320 265 V350" class="wire g"/>
+<path d="M120 300 H305 Q320 278 335 300 H560" class="wire v"/>
+<circle cx="120" cy="300" r="6" fill="#c22d36"/>
+<circle cx="560" cy="300" r="5" fill="#fff" stroke="#c22d36" stroke-width="3"/>
+<circle cx="635" cy="300" r="5" fill="#fff" stroke="#c22d36" stroke-width="3"/>
+<path d="M560 300 L623 262 M635 300 H960 V425 H1075" class="wire v"/>
+<text x="600" y="240" text-anchor="middle" class="pin">SW VPP</text>
+<text x="770" y="282" class="small">8.6 V switched</text>
+<!-- ground network; jump at signal crossings rendered on signal wires -->
+<path d="M320 520 V545 H445 V822 H1075 M385 822 H445" class="wire g"/>
+<circle cx="445" cy="822" r="6" fill="#334155"/>
+<!-- 2.7/2.8 V reference and diode -->
+<path d="M120 520 V575 H430 Q445 553 460 575 H605" class="wire ref"/>
+<circle cx="120" cy="575" r="6" fill="#b87314"/>
+<text x="130" y="560" class="small">2.7–2.8 V</text>
+<path d="M605 555 V595 M650 552 L605 575 L650 598 Z" fill="#b87314" stroke="#b87314" stroke-width="3" stroke-linejoin="round"/>
+<path d="M650 575 H1075" class="wire ref"/>
+<text x="628" y="534" text-anchor="middle" class="small">D1 · Si diode</text>
+<text x="605" y="620" text-anchor="middle" class="small">K</text>
+<text x="650" y="620" text-anchor="middle" class="small">A</text>
+<text x="730" y="555" class="small">VDD ≈ 3.3 V</text>
+<!-- preload resistor -->
+<path d="M250 575 V590 M250 632 V640 H445" class="wire ref"/>
+<rect x="239" y="590" width="22" height="42" fill="#fff" stroke="#b87314" stroke-width="3"/>
+<circle cx="250" cy="575" r="6" fill="#b87314"/>
+<circle cx="445" cy="640" r="6" fill="#334155"/>
+<text x="270" y="616" class="small">R3 · 1 kΩ</text>
+<!-- pull-up branches -->
+<path d="M820 575 V625 M820 670 V705" class="wire ref"/>
+<rect x="809" y="625" width="22" height="45" fill="#fff" stroke="#b87314" stroke-width="3"/>
+<circle cx="820" cy="575" r="6" fill="#b87314"/>
+<text x="735" y="650" class="small">R1 · 10k</text>
+<path d="M950 575 V715 M950 742 V755" class="wire ref"/>
+<rect x="939" y="715" width="22" height="27" fill="#fff" stroke="#b87314" stroke-width="3"/>
+<circle cx="950" cy="575" r="6" fill="#b87314"/>
+<text x="965" y="735" class="small">R2 · 10k</text>
+<!-- lines to UNO -->
+<path d="M385 705 H430 Q445 683 460 705 H935 Q950 683 965 705 H1075" class="wire clk"/>
+<circle cx="820" cy="705" r="6" fill="#16774f"/>
+<path d="M385 755 H430 Q445 733 460 755 H1075" class="wire dat"/>
+<circle cx="950" cy="755" r="6" fill="#135eb0"/>
+<!-- notes -->
+<rect x="55" y="880" width="1295" height="113" rx="13" fill="#fff7eb" stroke="#d7a866" stroke-width="2"/>
+<text x="75" y="911" class="note">Prototype clamp — not a guaranteed 3.3 V regulator</text>
+<text x="75" y="937" class="small">N8 is back-fed by the board. D1 conducts toward the Mini360 reference; R3 loads the 2.7–2.8 V output.</text>
+<text x="75" y="963" class="small">Verify VDD stays ≤ 3.6 V with VPP on; check both rails with a scope. Never connect Uno 5 V to PIC.</text>
+<text x="55" y="1015" class="tiny">Drawing reproduces user-confirmed wiring; diode marking not recorded. No new hardware validation. Documentation rev. 0.2</text>
+</svg>
